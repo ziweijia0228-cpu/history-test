@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>千古同频 · 你是哪位历史人物？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e6;color:#173d39;font:17px/1.8 "Songti SC",SimSun,serif}header,main{width:min(92%,740px);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:19px 0;border-bottom:1px solid #cfc9b7;letter-spacing:3px}i{font:normal 14px serif;background:#a23b29;color:ivory;padding:6px;border-radius:4px}button{cursor:pointer;font:inherit;color:inherit;border:none;background:transparent;padding:9px}button:hover{color:#a23b29}main{text-align:center;padding:4vh 0}h1{font-size:clamp(32px,6vw,58px);letter-spacing:.06em;line-height:1.32;margin:18px 0}h2{font-size:clamp(23px,4vw,30px);line-height:1.55}small,summary{font:14px/1.8 sans-serif;color:#646b60}em{color:#a23b29;font-style:normal;letter-spacing:3px}canvas{width:100%;display:block;margin:16px auto 24px}.cta,.option{display:block;width:100%;background:#fffcf4;border:1px solid #cfc9b7;margin:12px auto;padding:15px 18px;border-radius:6px;text-align:left}.cta{background:#174741;color:white;text-align:center;max-width:340px;letter-spacing:3px}.cta:hover{background:#983e2c;color:white}.option:hover,.picked{border-color:#a23b29;background:#f0e7d5}.option b{margin-right:14px;color:#a23b29}section{background:#fffcf4;border:1px solid #ddd4bf;padding:20px;margin:18px auto;border-radius:6px;text-align:left}p{margin:10px auto}progress{width:100%;accent-color:#a23b29;height:8px}article{display:grid;grid-template-columns:1fr 1fr;gap:10px}article button{background:#fffaf0;padding:12px 4px}strong{font-size:26px}summary{cursor:pointer}svg{width:min(100%,360px);display:block;margin:auto}.scores{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.scores b{float:right}footer{font:13px sans-serif;color:#716e60;text-align:center;padding:15px 0 28px}@media print{button,header,footer,details{display:none!important}main{padding:0}section{break-inside:avoid}svg{width:230px}}
+.voice{background:#f6f1e6;border-left:3px solid #aa523d;padding:12px 15px;margin-top:18px}.verse,details{border-top:1px solid #dcd6c8;padding-top:16px;margin-top:16px}.verse p{font-size:20px}section>p{margin-top:18px}section h2{margin-bottom:8px}summary{color:#174741}</style><header><b><i>鉴</i> 千古同频</b><button onclick="book()">人物图鉴 ↗</button></header><main></main><footer>千古同频　·　趣味性格测试　·　答案仅在本页计算</footer>
+<script>
+const people=`管仲 春秋 齐相 经世家 经营·远见·务实 360 我先算清一城人的柴米，再谈天下。 辅佐齐桓公推行改革 你善于把有限的资源放到关键处，让大家看见实实在在的好处。
+孔子 春秋 鲁国大司寇 教育家 言传·仁爱·担当 127 问我的人不同，我给的答案也会不同。 周游列国并授徒 你会根据对方的处境换一种讲法，也愿意陪人把难题走完。
+屈原 战国 楚国三闾大夫 诗人 独立·赤诚·表达 571 若众人都沉默，我愿把心事写成长诗。 留下《离骚》 你在意自己能否认同所做的事，哪怕意见相左，也想把缘由说清。
+秦始皇 秦 皇帝 开拓者 决断·开创·统筹 043 路有千条，我想让车轮走遍每一条。 统一六国并推行书同文 你看得见各自为政带来的成本，习惯拍板定下通用规则。
+刘邦 西汉 皇帝 领导者 用人·决断·沟通 601 我未必样样第一，却知道该请谁上场。 重用张良、萧何与韩信 你读得懂别人的长处，知道什么时候放手，什么时候自己做决定。
+张良 西汉 留侯 谋略家 洞察·布局·克制 635 一盘棋里，我最看重的是何时收手。 辅佐刘邦建立汉朝 你习惯先看清各方想要什么，再悄悄安排下一步，也给自己留退路。
+萧何 西汉 相国 治理者 经营·担当·细致 376 大家走得远，是因为身后的粮仓一直满着。 在楚汉相争时保障后方供给 你常在别人察觉之前补好缺口，越是复杂的合作，越能看出你的价值。
+司马迁 西汉 太史令 史学家 洞察·独立·坚守 657 我愿多听一个人的故事，再落下这一笔。 著成《史记》 你愿意追问细节，保留自己的判断，也能长期守住一个目标。
+班昭 东汉 宫廷教师 史学家 严谨·传授·经营 613 让后来的人读得明白，才算做完学问。 续修《汉书》 你既能从杂乱材料中找到线索，也擅长把复杂的经验教给别人。
+曹操 东汉 丞相 政治家 果断·识人·独立 065 旁人还在等风向，我已经有了主意。 推行屯田并延揽人才 你对机会和人选很敏感，愿意在意见还没统一时先作判断。
+诸葛亮 三国·蜀汉 丞相 谋略家 担当·洞察·布局 763 既然答应同行，我就把明日的路也想好。 辅佐刘备并治理蜀汉 你会把承诺拆成细致的计划，连同伴可能遇到的麻烦也一起考虑。
+王羲之 东晋 右军将军 书法家 创意·独立·表现力 451 同一个字，今日也能写出不同的风。 写下《兰亭集序》 你喜欢给熟悉的事换一种表达，在细微变化里留下个人风格。
+陶渊明 东晋 彭泽令 诗人 自在·共情·独立 526 我想把最好的时辰，留给自己喜欢的日子。 辞去彭泽令后归田 你对环境和情绪很敏感，能辨认出什么生活最适合自己。
+隋文帝 隋 皇帝 治理者 统筹·果断·担当 307 一套好规矩，要经得起许多个明天。 结束南北分裂局面 你喜欢把混乱理顺，定好分工后也愿意对结果负责。
+李世民 唐 皇帝 领导者 决断·倾听·担当 027 我愿先听一句逆耳的话，再下最后的决定。 重用魏征等谏臣 你愿意听进不同立场，在关键时刻也能接下最后的责任。
+武则天 武周 皇帝 开拓者 独立·决断·开创 504 如果眼前没有我的位置，我就自己开一席。 建立武周并重视选拔人才 你不太受既有角色约束，常把质疑化成行动的动力。
+上官婉儿 唐 昭容 文学家 表达·洞察·应变 160 落笔之前，我先听懂满座的弦外之音。 参与起草朝廷诏令 你能迅速读懂场合，知道一句话该说多重、在哪里停顿。
+李白 唐 翰林供奉 诗人 表达·开创·洒脱 145 心里有一轮月亮，就想请天下人共饮。 写下《将进酒》 你敢把奇妙的想法说出口，常带着身边的人一起跳出常规。
+杜甫 唐 左拾遗 诗人 共情·担当·表达 271 屋顶漏雨时，我也惦记别人的屋檐。 写下《茅屋为秋风所破歌》 你很容易注意到被忽略的人，也愿意替他们说出难处。
+范仲淹 北宋 参知政事 改革家 担当·共情·开创 724 我想早一点看见大家明天的难处。 主持庆历新政 你会从别人的困境里发现需要改变的规则，并主动牵头试一试。
+王安石 北宋 宰相 改革家 开创·经营·坚持 435 有些旧章程，值得从头算一遍。 推行熙宁变法 你喜欢追问流程为什么如此，愿意为新方案算细账并坚持自己的判断。
+苏轼 北宋 翰林学士 文学家 表达·共情·创意 124 即使生活换了地方，我也能摆一桌好菜。 在黄州写下《赤壁赋》 你善于从寻常日子里找乐子，也能用一句玩笑接住朋友的低落。
+李清照 两宋 词人 文学家 敏锐·表达·独立 615 一场雨落过，我想知道花还剩几分。 写下《声声慢》与《金石录后序》 你能捕捉情绪最细的转折，再用自己的语言把它说得贴切。
+辛弃疾 南宋 曾任江西安抚使 词人 担当·行动·表达 701 我写进词里的事，仍想亲自去做。 留下《破阵子·为陈同甫赋壮词以寄之》 你一旦认定目标就会站出来，言语里的热情很快会转为行动。
+赵孟頫 元 翰林学士承旨 书画家 融通·洞察·创造 641 我常向古人借一笔，写出今天的意思。 兼擅书法与绘画 你会拆解经典作品，再把不同领域的经验组合成自己的表达。
+郑和 明 太监 航海家 开拓·统筹·担当 437 出发之前，我得替整条船想得周全。 七下西洋 你喜欢探索陌生环境，也能把一群人的行程与需要安排妥当。
+王阳明 明 南京兵部尚书 思想家 独立·洞察·行动 560 想明白的事，我要亲手试过才安心。 提出知行合一 你重视内心判断，遇到难题时会用具体行动检验想法。
+张居正 明 内阁首辅 改革家 经营·决断·革新 304 写在纸上的办法，要能落到每一天。 推动一条鞭法在全国推行 你会把大目标变成有期限的任务，敢于删掉低效环节。
+曹雪芹 清 小说家 文学家 共情·洞察·想象 264 一桌人都在笑，我偏想知道谁在勉强。 创作《红楼梦》 你容易看见关系里的微妙变化，也会想象每个人没说出口的故事。
+林则徐 清 钦差大臣 政治家 担当·独立·决断 750 事情总得有人接，我愿意先站出来。 主持虎门销烟 你有自己的底线，面对压力仍愿意主动承担艰难的决定。`.split('\n').map(x=>x.split(' '))
+const dims='决断 表达 共情 经营 开创 独立 洞察 担当'.split(' ')
+const questions=`周五晚上，四个人在群里聊了半小时还没定去哪儿。你会？ 定一家还有位的 发段语音把几种玩法讲清楚 私聊一直没说话的朋友 看看预算、距离和营业时间
+刚接手一家快倒闭的小书店，你最想先做什么？ 试办一场深夜读书会 按自己的口味重排书架 观察进店的人在哪儿停留 先把老会员的订单处理完
+旅行途中突然下雨，同行的人兴致全无。你会？ 当场改去附近的博物馆 陪最失望的人聊一会儿 发起一场雨天摄影比赛 看大家到底是累了还是扫兴
+朋友想跟你合办播客，你更想负责哪部分？ 主持访谈 安排更新周期和成本 做一期完全由自己选题的节目 保证最后一期也按时上线
+社区有间闲置小屋，你愿意做哪件事？ 从几个方案里选定用途 安排轮值和物资 设计能随时变换用途的空间 接手后续维护
+朋友给你看一篇迟迟不敢发布的文章。你的第一反应是？ 帮忙打磨开头 问问最担心收到什么评价 给出自己的真实读后感 找到文章里真正想说的那一句
+只剩一天准备生日派对，你先做什么？ 敲定时间地点 录一段有趣的邀请视频 想想寿星最近最需要什么 列出采购和分工清单
+如果能在一座古城住一个月，你会怎么过？ 策划一条从没人走过的路线 每天独自随兴闲逛 追查老街名字的来历 答应帮房东照看小院
+会议陷入僵局，所有人都在重复观点。你会？ 提议现在表决 请受影响最大的人先说 画出一个全新的折中方案 指出双方其实在用不同标准
+团队要做一场公益义卖，你会认领哪项？ 向路人介绍项目 管账和整理库存 独自完成一件作品 留到最后清场交接
+学了一周的新技能进步很慢，你倾向于？ 立即换掉没用的练习 拆成每天二十分钟的小任务 自创一个闯关游戏 把答应交的作品做完
+看完一部结局有争议的电影，什么让你最有兴致？ 跟朋友辩一辩 替配角感到难过 暂时关掉影评自己消化 回看开头藏着的线索
+你们的小组第一次碰面，你最自然的动作是？ 定下今天要解决的事 做个轻松的开场 把落单的人拉进来 建一个共享文件夹
+一份工作做熟了，你最期待什么变化？ 试一个没人做过的项目 获得更多自主权 接触更复杂的问题 带新人独立完成第一次任务
+两位朋友吵完架都来找你。你通常会？ 明确建议先暂停争论 分别听他们把委屈讲完 约他们一起做件轻松的事 理清从哪句话开始产生误解
+毕业多年后重聚，哪件事最像你会做的？ 上台讲当年的趣事 整理通讯录和照片 按自己的节奏见几位老友 送最后一位朋友回去
+一个筹备很久的活动临时被取消。你会先？ 决定延期还是取消 核算能退回多少费用 改成线上特别场 逐一确认所有人都收到消息
+陌生人给你讲了一段离奇的经历。你更可能？ 接着分享自己的故事 留意对方讲到哪里会难过 先保留自己的看法 追问前后对不上的细节
+搬进合租房第一天，你会先做什么？ 确定公共空间怎么分 发起一次室友茶话会 了解室友的作息和忌讳 整理公共用品和账单
+展览只能多留半小时，你想怎么用？ 动手试试互动装置 离开人群去看冷门作品 比较同一画家的几幅草稿 陪同行的人看完约好的展厅
+常去的咖啡馆人气下滑，老板问你怎么办。你会？ 建议立刻停掉最冷门的品项 先问老客最近的感受 设计一款每周盲盒 看看客流从什么时候开始变少
+社团换届，你最想给下一届留下什么？ 一段生动的欢迎词 一套好用的交接表 一份有个人风格的纪念册 遇到困难随时能找我的承诺
+准备参加一场长途徒步，大家最可能夸你什么？ 岔路口拿得定主意 物资和时间算得准 能想出新鲜玩法 会确保最后一个人也抵达
+深夜翻到十年前的日记，你最想做什么？ 写一封回信 抱抱当时的自己 看看哪些决定真正出于本心 找出反复出现的人生课题
+最后，如果只能留下一句评价，你最希望听到哪句？ 紧要关头你拿得定主意 你总能说出我想说的话 和你在一起我感到被理解 你让一切运转得井井有条 你让我看到新的可能 你一直忠于自己的判断 你看到了别人没发现的事 交给你的事我能放心`.split('\n').map(x=>x.split(' '))
+const groups=['0123','4567','0246','1357','0347','1256']
+let a=[],q=0,view,el=document.querySelector('main')
+function show(fn,s){view=fn;el.innerHTML=s;scrollTo(0,0)}
+function home(){show(home,'<em>卷一　／　人物志</em><h1>千年之前，<br>你会是谁？</h1><small>从日常选择里，遇见与你相似的历史人物</small><canvas width="1400" height="490"></canvas><button class="cta" onclick="start()">启卷答题　 →</button><small>25 道情境题　 ·　 约 4 分钟　 ·　 30 位人物</small>')
+let c=el.querySelector('canvas').getContext('2d'),seed=43,r=()=> (seed=seed*16807%2147483647)/2147483647
+c.fillStyle='#c6583e';c.beginPath();c.arc(919,135,93,0,7);c.fill()
+for(let j=0;j<5;j++){let noise=0;c.fillStyle=['#d5d7c9','#b6c4b6','#839f94','#48746c','#204e48'][j]
+for(let x=0;x<1400;x++){noise=noise*.977+(r()-.5)*6;let y=208+j*40+noise+36*Math.sin(x*.013+j*2)+12*Math.sin(x*.039+j)-Math.pow(Math.abs(x-735)/735,2)*190
+c.fillRect(x,y,1,366-y>0?366-y:0);if(y<366){c.globalAlpha=.13;c.fillRect(x+r()*24,368,1,(366-y)*.45*r());c.globalAlpha=1}}}
+c.fillStyle='#214841';for(let i=0;i<250;i++)c.fillRect(r()*1400,370+r()*110,r()*65,.4)
+let path=new Path2D('M580 403 Q655 420 739 402 L716 423 H608Z M658 412V292L661 292V412 M664 303 Q715 366 706 388 L664 389Z');c.fill(path)
+for(let [x,y] of [[480,120],[532,91],[565,143]]){c.beginPath();c.moveTo(x-18,y-9);c.lineTo(x,y);c.lineTo(x+17,y-13);c.lineWidth=3;c.strokeStyle='#214841';c.stroke()}}
+function start(){a=[];q=0;ask()}
+function ask(){let [title,...opts]=questions[q],g=q===24?'01234567':groups[q%6]
+show(ask,'<em>第 '+(q+1)+' 题 / 25</em><progress max="25" value="'+(q+1)+'"></progress><h2>'+title+'</h2>'+opts.map((_,i)=>{let k=(i+Math.floor(q/6)+q%3)%opts.length;return '<button class="option '+(a[q]==g[k]?'picked':'')+'" onclick="answer('+g[k]+')"><b>'+ 'ABCDEFGH'[i]+'</b>'+opts[k]+'</button>'}).join('')+'<button onclick="q? (q--,ask()):home()">← '+(q?'上一题':'返回首页')+'</button>')}
+function answer(d){a[q]=d;if(q===24)result();else{q++;ask()}}
+function calc(a){
+let s=dims.map((_,i)=>Math.round(100*a.filter(v=>v===i).length/13))
+let list=people.map(p=>{let target=dims.map((_,i)=>[49,41,33,13][(p[5].indexOf(i)+4)%4])
+let distance=Math.sqrt(s.reduce((t,v,i)=>t+(v-target[i])**2,0)/8)
+return {p,match:Math.max(0,100-distance)}}).sort((a,b)=>b.match-a.match)
+return {s,list}}
+function chart(s){let pt=(i,r)=>[180+r*Math.sin(i*Math.PI/4),180-r*Math.cos(i*Math.PI/4)]
+let poly=(arr,fill,stroke)=>'<polygon points="'+arr.map((v,i)=>pt(i,1.32*v)).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'"/>'
+return '<svg viewBox="0 0 360 360">'+[25,50,75,100].map(n=>poly(s.map(()=>n),'none','#cccebe')).join('')+dims.map((d,i)=>{let [x,y]=pt(i,157);return '<path d="M180 180 L'+pt(i,132)+'" stroke="#dedbcc"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#174741">'+d+'</text>'}).join('')+poly(s,'#39786c66','#174741')+s.map((v,i)=>'<circle cx="'+pt(i,v*1.32)[0]+'" cy="'+pt(i,v*1.32)[1]+'" r="3" fill="#a23b29"/>').join('')+'</svg>'}
+function card(p){return '<h1>'+p[0]+'</h1>'+p[1]+'　·　'+p[2]+'　·　'+p[3]+'<p><em>'+p[4]+'</em></p>'}
+function bio(p){return '<section><em>人物心声</em>　<small>创作独白，非史料原话</small><h2>「'+p[6]+'」</h2><b>'+p[0]+'</b>'+p[7]+'。'+p[8]+'</section>'}
+let back=home
+function book(){if(view!==book)back=view;show(book,'<button onclick="back()">← 返回</button><h2>人物图鉴 · 三十人</h2><article>'+people.map((p,i)=>'<button onclick="detail('+i+')"><small>'+p[1]+'</small><br><strong>'+p[0]+'</strong><br>'+p[4]+'</button>').join('')+'</article>')}
+function detail(i){let p=people[i];show(book,'<button onclick="book()">← 人物图鉴</button>'+card(p)+bio(p)+'<button onclick="back()">返回原页面</button>')}
+const traits=`让犹豫有个终点|把一团争论收束成几个可以选的方案|在不确定里积累做取舍的经验|朋友们还在群里说“都行”，你已经发出了集合地点。你最难忍受的，是事情一直悬着。|你给了大家一个答案，却可能没给他们足够的时间说出顾虑。|沉默容易被当成同意，分歧可能直到执行时才冒出来。|拍板前多问一句，“谁还有没说完的担心？”
+让想法被听见|替一群人说出他们隐约感觉到的事|把零散经验讲成别人能用的方法|聊完一件烦心事，你常会补上一句“所以我真正在意的是……”。说着说着，你也更懂自己了。|你可能在对方刚停顿时就接过了话头。|久而久之，你听到的故事可能只剩下前半段。|等三秒再接话，最重要的那句可能还在后面。
+先接住人的感受|让不愿开口的人卸下防备|在一次次小事里攒下信任|聚会结束后，你还惦记着那个忽然安静下来的人。别人随口说的小事，你下次见面还记得。|你能替每个人解释难处，轮到自己却只说“没事”。|别人习惯了你的迁就，你却可能在一次小事后突然耗尽耐心。|理解对方以后，也把自己的条件说出来。
+把日子安排妥当|从有限的时间和预算里挤出余地|把反复遇到的麻烦变成一套省力的做法|出门前你会顺手看一眼回程。对你来说，提前安排好几件小事，到了现场才有心情尽兴。|你可能花了太多时间维护一套已经不再需要的安排。|计划越来越精细，真正能自由使用的时间却越来越少。|每加一条新规则，先删掉一条旧的。
+给旧问题找新解|把两个看似无关的点子接在一起|在反复试验中找到自己的路|遇到一句“一直都是这样”，你会下意识追问“那换个办法呢？”你尤其享受第一次试出效果的瞬间。|你容易低估从有趣的开头到完整交付之间的距离。|手头同时开了好几件事，最后却没有一件能拿给别人看。|新点子先记下来，今天只收一个尾。
+保留自己的判断|在众声喧哗时守住真正想要的东西|形成不随环境轻易摇摆的标准|大家都说好的东西，你也要亲自试过才肯点头。遇到重要选择，你常想先一个人待一会儿。|你习惯想清楚再解释，可别人看不见中间那段思考。|合作者可能误以为你早已决定，慢慢就不再提供意见。|还没想好也可以说一句，“我在考虑这两点。”
+看见表象下的线索|从细节里辨认问题的源头|从不同经历里提炼出可以复用的判断|听到一句“最近有点忙”，你会留意对方是从哪一天开始变得疏远。你习惯把今天的变化和过去的细节连起来。|一旦找到合理解释，你可能把猜想当成了已经确认的事实。|你可能在心里演完了一段关系的结局，对方却连开场都不知道。|先问一句，再决定要不要相信自己的推断。
+让承诺落地|在局面混乱时找到最需要补上的位置|靠稳定兑现积累别人愿意托付的信用|散场时你会回头看一眼，还有谁没走、还有什么没收。哪怕没人提醒，答应过的事也一直在你心里挂着。|你总能发现缺口，也很容易默认该由自己补上。|别人越来越放心，你却越来越难抽身。|接手之前先问，“这件事本来该由谁负责？”`.split('\n').map(t=>t.split('|'))
+const lines=`仓廪实则知礼节，衣食足则知荣辱。|《管子·牧民》，传世文献
+学而不思则罔，思而不学则殆。|《论语·为政》记孔子语
+路曼曼其修远兮，吾将上下而求索。|《离骚》
+朕为始皇帝。后世以计数，二世三世至于万世，传之无穷。|《史记·秦始皇本纪》载诏令
+夫运筹策帷帐之中，决胜于千里之外，吾不如子房。|《史记·高祖本纪》记刘邦语
+愿弃人间事，欲从赤松子游耳。|《史记·留侯世家》记张良语
+诸将易得耳。至如信者，国士无双。|《史记·淮阴侯列传》记萧何举荐韩信
+亦欲以究天人之际，通古今之变，成一家之言。|《报任安书》
+择辞而说，不道恶语，时然后言，不厌于人。|《女诫·妇行》
+周公吐哺，天下归心。|《短歌行》
+非淡泊无以明志，非宁静无以致远。|《诫子书》
+仰观宇宙之大，俯察品类之盛。|《兰亭集序》
+久在樊笼里，复得返自然。|《归园田居·其一》
+常以为作者劳，居之者逸。|《隋书·高祖纪》载营建新都诏
+为君之道，必须先存百姓。|《贞观政要·君道》记唐太宗语
+不信比来长下泪，开箱验取石榴裙。|《如意娘》
+书中无别意，惟怅久离居。|《彩书怨》
+天生我材必有用，千金散尽还复来。|《将进酒》
+安得广厦千万间，大庇天下寒士俱欢颜！|《茅屋为秋风所破歌》
+先天下之忧而忧，后天下之乐而乐。|《岳阳楼记》
+不畏浮云遮望眼，自缘身在最高层。|《登飞来峰》
+竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。|《定风波·莫听穿林打叶声》
+知否，知否？应是绿肥红瘦。|《如梦令·昨夜雨疏风骤》
+了却君王天下事，赢得生前身后名。|《破阵子·为陈同甫赋壮词以寄之》
+石如飞白木如籀，写竹还于八法通。|《秀石疏林图》自题
+云帆高张，昼夜星驰。|郑和等《天妃灵应之记》碑文
+知是行之始，行是知之成。|《传习录》上卷记王阳明语
+天下之事，不难于立法，而难于法之必行。|《请稽查章奏随事考成以修实政疏》
+世事洞明皆学问，人情练达即文章。|《红楼梦》第五回，室内对联
+苟利国家生死以，岂因祸福避趋之。|《赴戍登程口占示家人二首·其二》`.split('\n').map(t=>t.split('|'))
+const more=`政之所兴，在顺民心。|《管子·牧民》
+三人行，必有我师焉。|《论语·述而》
+亦余心之所善兮，虽九死其犹未悔。|《离骚》
+天下共苦战斗不休，以有侯王。|《史记·秦始皇本纪》记秦始皇语
+此三者，皆人杰也，吾能用之，此吾所以取天下也。|《史记·高祖本纪》记刘邦语
+今以三寸舌为帝者师，封万户，位列侯。|《史记·留侯世家》记张良自述
+王必欲长王汉中，无所事信。|《史记·淮阴侯列传》记萧何语
+人固有一死，或重于泰山，或轻于鸿毛。|《报任安书》
+行己有耻，动静有法。|《女诫·妇行》
+山不厌高，海不厌深。|《短歌行》
+受任于败军之际，奉命于危难之间。|《出师表》
+后之视今，亦犹今之视昔。|《兰亭集序》
+问君何能尔？心远地自偏。|《饮酒·其五》
+改创之事，心未逮也。|《隋书·高祖纪》同诏
+以人为镜，可以明得失。|《旧唐书·魏徵传》记唐太宗语
+看朱成碧思纷纷，憔悴支离为忆君。|《如意娘》
+欲奏江南曲，贪封蓟北书。|《彩书怨》
+长风破浪会有时，直挂云帆济沧海。|《行路难·其一》
+会当凌绝顶，一览众山小。|《望岳》
+不以物喜，不以己悲。|《岳阳楼记》
+世之奇伟、瑰怪、非常之观，常在于险远。|《游褒禅山记》节选
+回首向来萧瑟处，归去，也无风雨也无晴。|《定风波·莫听穿林打叶声》
+生当作人杰，死亦为鬼雄。|《夏日绝句》
+众里寻他千百度。蓦然回首，那人却在，灯火阑珊处。|《青玉案·元夕》
+若也有人能会此，方知书画本来同。|《秀石疏林图》自题
+涉彼狂澜，若履通衢。|郑和等《天妃灵应之记》碑文节选
+知而不行，只是未知。|《传习录》上卷
+不难于听言，而难于言之必效。|《请稽查章奏随事考成以修实政疏》
+满纸荒唐言，一把辛酸泪。|《红楼梦》第一回，卷首诗
+力微任重久神疲，再竭衰庸定不支。|《赴戍登程口占示家人二首·其二》`.split('\n').map(t=>t.split('|'))
+function result(){
+const {s,list}=calc(a),{p,match}=list[0]
+const rank=i=>p[5].includes(i)?p[5].indexOf(i):3
+const [x,y,z]=dims.map((_,i)=>i).sort((i,j)=>s[j]-s[i]||rank(i)-rank(j))
+const t=traits[x],idx=a.slice(0,24).indexOf(x),choice=questions[idx][1+groups[idx%6].indexOf(x)]
+const block=(num,title,text)=>'<section><em>'+num+'　／　'+title+'</em>'+text+'</section>'
+const strength=(name,i,k)=>'<p><small>'+name+'</small><br><b>'+dims[i]+' · '+s[i]+' 分</b>　'+traits[i][k]+'。</p>'
+const quotes=list.slice(0,3).map(({p:h,match:m},i)=>{
+const [line,source]=lines[people.indexOf(h)]
+const [second,src]=more[people.indexOf(h)]
+return '<div class="verse"><small>'+(i?'同频人物':'本命人物')+'　'+h[0]+' · '+m.toFixed(1)+'%</small><p>'+line+'</p><small>—— '+source+'</small>'+(i?'':'<p>'+second+'</p><small>—— '+src+'</small>')+'</div>'
+}).join('')
+show(result,'<em>人物匹配　<strong>'+match.toFixed(1)+'%</strong></em>'+card(p)
++block('壹','人物自画像','<h2>你和'+p[0]+'，像在哪里？</h2><p>'+p[0]+p[7]+'。'+p[8]+'</p><p class="voice">「'+p[6]+'」<br><small>人物心声 · 创作独白</small></p>')
++block('贰','你们的共同底色',strength('第一底色',x,0)+strength('隐藏天赋',y,1)+strength('长期优势',z,2)+'<details open><summary>八维能力结构与计分说明</summary>'+chart(s)+'<div class="scores">'+dims.map((d,i)=>'<div>'+d+'<b>'+s[i]+'</b><progress value="'+s[i]+'" max="100"></progress></div>').join('')+'</div><small>各维度满分 100。每项出现 13 次，选中次数除以 13 再乘 100，四舍五入。前三项依次解读为底色、天赋和优势，同分优先参考匹配人物的偏好顺序，其余按图表顺序。人物模板前三维为 49、41、33，其余各 13。匹配度为 100 减去八维分差的均方根。仅反映本次选择偏好，供娱乐参考。</small></details>')
++block('叁','现实中的你','<p>'+t[3]+'</p><div class="voice"><small>回看第 '+(idx+1)+' 题　·　'+questions[idx][0]+'</small><p>你选了「'+choice+'」。</p></div><p>这次选择也体现了你对「'+dims[x]+'」的偏好'+'。</p>')
++block('肆','容易忽略的盲点','<p>'+t[4]+'</p><div class="voice"><em>风险提醒</em><p>'+t[5]+'</p></div>')
++block('伍','给你的一句话','<h2>'+t[6]+'</h2>')
++block('终章','与古人对读',quotes)
++'<button class="cta" onclick="print()">打印 / 保存为 PDF</button><button onclick="book()">查看图鉴</button> · <button onclick="ask()">修改答案</button> · <button onclick="start()">重新测试</button>')}
+home()
+</script></html>
